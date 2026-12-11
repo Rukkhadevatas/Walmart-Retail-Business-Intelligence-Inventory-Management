@@ -1,0 +1,112 @@
+{
+  "quality": {
+    "rows": 109200,
+    "series": 150,
+    "products": 50,
+    "stores": 3,
+    "date_start": "2014-05-26",
+    "date_end": "2016-05-22",
+    "missing_price_zero_sales": 0,
+    "missing_price_positive_sales": 0,
+    "validation_start": "2016-01-04",
+    "test_start": "2016-02-29",
+    "units": 1193044,
+    "revenue": 1980101.47
+  },
+  "parameters": {
+    "lead": 7,
+    "review": 7,
+    "order_cost": 5.0,
+    "holding_annual_fraction": 0.25,
+    "shortage_price_fraction": 0.5,
+    "purchase_price_fraction": 0.6,
+    "service_z": 1.644854
+  },
+  "forecast": [
+    {
+      "method": "Naive",
+      "abs_error": 93754.0,
+      "actual": 135932.0,
+      "mae": 7.440793650793651,
+      "wape": 0.6897125033104787
+    },
+    {
+      "method": "Seasonal naive",
+      "abs_error": 71114.0,
+      "actual": 135932.0,
+      "mae": 5.643968253968254,
+      "wape": 0.5231586381426007
+    },
+    {
+      "method": "MA28",
+      "abs_error": 61881.5,
+      "actual": 135932.0,
+      "mae": 4.9112301587301594,
+      "wape": 0.4552386487361328
+    },
+    {
+      "method": "SES",
+      "abs_error": 64471.78510468962,
+      "actual": 135932.0,
+      "mae": 5.116808341642033,
+      "wape": 0.4742943906121415
+    },
+    {
+      "method": "Selected",
+      "abs_error": 65453.463070356935,
+      "actual": 135932.0,
+      "mae": 5.19471929129817,
+      "wape": 0.4815162218635563
+    }
+  ],
+  "inventory": [
+    {
+      "strategy": "Fixed weekly",
+      "total_cost": 15688.842436986302,
+      "holding_cost": 1588.3674369863013,
+      "shortage_cost": 5100.475,
+      "order_cost": 9000.0,
+      "demand": 135932.0,
+      "fulfilled": 129419.0,
+      "lost": 6513.0,
+      "average_stock": 185.12460317460318,
+      "order_units": 138744.0,
+      "fill_rate": 0.9520863372862902,
+      "terminal_stock": 27669.0,
+      "terminal_pipeline": 11562.0,
+      "cost_reduction": 0.0
+    },
+    {
+      "strategy": "ROP + EOQ",
+      "total_cost": 4061.11748630137,
+      "holding_cost": 1728.63248630137,
+      "shortage_cost": 692.485,
+      "order_cost": 1640.0,
+      "demand": 135932.0,
+      "fulfilled": 135226.0,
+      "lost": 706.0,
+      "average_stock": 267.8976984126984,
+      "order_units": 153063.0,
+      "fill_rate": 0.9948062266427331,
+      "terminal_stock": 39404.0,
+      "terminal_pipeline": 8339.0,
+      "cost_reduction": 0.7411461360127295
+    },
+    {
+      "strategy": "Adaptive weekly",
+      "total_cost": 9929.149261643835,
+      "holding_cost": 872.6142616438356,
+      "shortage_cost": 1741.535,
+      "order_cost": 7315.0,
+      "demand": 135932.0,
+      "fulfilled": 133494.0,
+      "lost": 2438.0,
+      "average_stock": 108.72801587301588,
+      "order_units": 124504.0,
+      "fill_rate": 0.982064561692611,
+      "terminal_stock": 9859.0,
+      "terminal_pipeline": 11057.0,
+      "cost_reduction": 0.3671203403613795
+    }
+  ]
+}

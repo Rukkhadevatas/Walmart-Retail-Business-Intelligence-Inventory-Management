@@ -1,0 +1,39 @@
+POWER BI DESKTOP — import the CSVs in data/ with the table names below (without .csv).
+Relationships (single direction from dimension to fact):
+  dim_product[item_id] -> fact_sales, forecast_results, forecast_by_series, inventory_results, product_classification, inventory_terminal, future_forecast[item_id]
+  dim_store[store_id] -> same facts[store_id]
+  dim_date[date] -> fact_sales, forecast_results, inventory_results[date]
+  Do NOT link forecast origin to dim_date. future_forecast dates are outside historical dim_date; use a separate future-date dimension if required.
+Ensure dim_date has one row per date, mark as date table; CSV date fields use Date data type; quantity and price fields numeric.
+Create each measure individually (Modeling > New measure):
+
+Sales Value = SUM(fact_sales[revenue])
+Units Sold = SUM(fact_sales[units])
+SKU Count = DISTINCTCOUNT(fact_sales[item_id])
+Series Count = DISTINCTCOUNT(fact_sales[series_id])
+Revenue per Unit = DIVIDE([Sales Value], [Units Sold])
+Previous Month Sales = CALCULATE([Sales Value], DATEADD(dim_date[date], -1, MONTH))
+MoM Growth = DIVIDE([Sales Value] - [Previous Month Sales], [Previous Month Sales])
+Recent 364 Sales = CALCULATE([Sales Value], FILTER(ALL(dim_date), dim_date[date] >= DATE(2015,5,25) && dim_date[date] <= DATE(2016,5,22)))
+Prior 364 Sales = CALCULATE([Sales Value], FILTER(ALL(dim_date), dim_date[date] >= DATE(2014,5,26) && dim_date[date] <= DATE(2015,5,24)))
+364 Day Growth = DIVIDE([Recent 364 Sales] - [Prior 364 Sales], [Prior 364 Sales])
+Forecast Units = IF(HASONEVALUE(forecast_results[method]), SUM(forecast_results[forecast]))
+Actual Forecast Units = IF(HASONEVALUE(forecast_results[method]), SUM(forecast_results[actual]))
+WAPE = IF(HASONEVALUE(forecast_results[method]), DIVIDE(SUM(forecast_results[abs_error]), SUM(forecast_results[actual])))
+MAE = IF(HASONEVALUE(forecast_results[method]), AVERAGE(forecast_results[abs_error]))
+Sim Cost = IF(HASONEVALUE(inventory_results[strategy]), SUM(inventory_results[total_cost]))
+Sim Fill Rate = IF(HASONEVALUE(inventory_results[strategy]), DIVIDE(SUM(inventory_results[fulfilled]), SUM(inventory_results[demand])))
+Sim Avg Stock Per Series = IF(HASONEVALUE(inventory_results[strategy]), AVERAGE(inventory_results[ending]))
+Sim Lost Units = IF(HASONEVALUE(inventory_results[strategy]), SUM(inventory_results[lost]))
+Sim Holding Cost = IF(HASONEVALUE(inventory_results[strategy]), SUM(inventory_results[holding_cost]))
+Sim Ordering Cost = IF(HASONEVALUE(inventory_results[strategy]), SUM(inventory_results[order_cost]))
+Sim Shortage Cost = IF(HASONEVALUE(inventory_results[strategy]), SUM(inventory_results[shortage_cost]))
+ABC XYZ Count = COUNTROWS(product_classification)
+Future Units = SUM(future_forecast[forecast])
+
+Dashboard layout:
+1. Executive: Sales Value, Units Sold, 364 Day Growth, Series Count; line by dim_date[month]; bars by store and category; store/category slicers.
+2. Product: matrix rows abc / columns xyz / values ABC XYZ Count; product revenue ranking; event vs non-event averages (descriptive, not causal).
+3. Forecast: WAPE/MAE bars by method; single-select method slicer on detail line chart (date vs Actual Forecast Units, Forecast Units). Compare all methods on separate visual without slicer interaction.
+4. Inventory: Sim Cost and Sim Fill Rate by strategy; daily stock line by strategy using SUM(inventory_results[ending]) at single date/strategy; cost composition and terminal stock / pipeline from inventory_terminal. Clearly label simulated costs.
+Use shared store/category dimension slicers on all pages; date filters apply only to facts linked to dim_date. Format USD and %; don't sum actual across duplicate methods or demand across duplicate strategies. Do not describe estimated sales value as profit.
