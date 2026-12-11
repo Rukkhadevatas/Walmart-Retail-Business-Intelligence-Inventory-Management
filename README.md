@@ -2,7 +2,7 @@
 
 A portfolio project for business intelligence, retail analysis and supply-chain planning. **Actual M5 sales and prices; hypothetical inventory system.** The project does not claim to represent Walmart's actual inventory policy or profit.
 
-## Deliverables / 使用方法
+## Deliverables
 
 1. `Walmart_Dashboard.html`: open locally in any modern browser; no login or Python needed. Store and category filters update commercial, forecast and inventory sections together. Reset returns to full sample. This is a working offline dashboard, not a Power BI file.
 2. `Walmart_Retail_Analytics.xlsx`: ready-to-open workbook. Start with `Start` / `Dashboard`; `Monthly`, `Store`, `Category`, `ABC_XYZ`, `Forecast`, `Inventory` show full-sample outputs. `Settings`, `History`, `Forecast_Demo`, and three `Inv_*` sheets are live formula models for one real SKU-store series (`TX_1|FOODS_3_586`, validation selected MA28). Change blue/amber inputs to explore scenarios. Full-sample summary tables are frozen outputs of the batch pipeline, not linked to the example inputs.
@@ -59,17 +59,3 @@ ROP + EOQ reduces modeled cost by 74.11% and raises fill rate by 4.27 percentage
 - Same test demand across policies, balance opening + receipts - fulfilled = ending; demand = fulfilled + lost; all ending inventory nonnegative.
 - Excel formula sample reconciled to independent batch costs ($102.00598, $55.31042, $72.47430); dashboard totals match CSV; no Excel formula error found in scan.
 - SQL query outputs executed on real sample. Native Power BI/Power Query not run here. The standalone notebook is written for Kaggle standard CPU environment; the main pipeline was executed locally on the provided files.
-
-## Resume wording / 简历参考
-
-**零售经营分析与库存管理 | Excel、SQL、Power BI（数据模型及 DAX 配置）**
-- 基于 Walmart M5 真实销量及价格数据，构建覆盖 3 家门店、50 种商品和 10.92 万条日销售记录的分析数据集，实现经营指标、门店绩效与 ABC-XYZ 商品分类分析；制作交互式经营看板。
-- 采用严格时间划分对比季节性朴素预测、移动平均与指数平滑，验证集选模策略在测试期相较朴素预测的 WAPE 降低约 30.2%。
-- 基于实际历史销量与模拟成本参数，构建安全库存、EOQ 及动态补货策略，比较库存成本和服务水平；在设定模拟情景下，ROP+EOQ 较固定周期补货成本降低 74.1%，需求满足率提升 4.27 个百分点。
-
-**Retail Business Intelligence & Inventory Management | Excel, SQL, BI**
-- Integrated 109,200 actual Walmart M5 daily sales records across 3 stores and 50 products; developed an interactive dashboard, sales KPIs and ABC–XYZ segmentation.
-- Benchmarked seasonal naive, moving-average and exponential-smoothing models with chronological validation; validation-selected forecasts reduced test WAPE by 30.2% versus naive.
-- Simulated reorder-point/EOQ and adaptive replenishment policies using observed sales and explicitly hypothetical inventory parameters; ROP/EOQ cut modeled cost by 74.1% and raised fill rate by 4.27 percentage points versus fixed weekly replenishment.
-
-Only claim hands-on Power BI implementation after building it in Power BI Desktop. Do not claim real Walmart inventory savings or official competition results.
